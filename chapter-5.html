@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 5: Functions</title>
+<meta name="claude:search" content="A Python lesson on functions with a math machine, an Arduino blink function practical and a quiz.">
+<style>
+:root{--bg:#eef6f7;--card:#fff;--ink:#10313a;--board:#00777f;--led:#e0262f;--line:#b9d5d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1.25rem}
+h1{font-size:2.4rem;line-height:1.1}h2{margin-top:2.5rem}
+.box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--board);border-radius:8px;padding:.4rem .8rem;margin:.2rem;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--led)}
+.on{background:var(--board);color:#fff}
+#bulb{width:70px;height:70px;border-radius:50% 50% 20% 20%;background:#7b5254;margin:1rem auto}
+#bulb.lit{background:var(--led);box-shadow:0 0 45px 15px var(--led)}
+pre{overflow-x:auto;background:#10313a;color:#e6f4f5;padding:1rem;border-radius:8px;font-size:.85rem}
+pre.mermaid{background:#fff;color:#10313a}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:.4rem}
+a{color:inherit}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<style>
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:46rem}
+header{background:#00545c;color:#fff;border-radius:20px;padding:1.5rem}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+header h1{font-size:clamp(2.6rem,11vw,4.5rem);margin:0}
+.bands{height:14px;width:190px;margin:1rem 0;border-radius:7px;background:linear-gradient(90deg,#d9b77e 20px,#d6212b 20px 40px,#d9b77e 40px 58px,#d6212b 58px 78px,#d9b77e 78px 96px,#7a4520 96px 116px,#d9b77e 116px 150px,#c9a227 150px 170px,#d9b77e 170px)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{background:#fff;color:#00444a;border-radius:99px;padding:.35rem .8rem;font-size:.9rem;text-decoration:none}
+h2{font-size:1.6rem;border-left:10px solid var(--led);padding-left:.7rem;scroll-margin-top:1rem}
+button,select,summary{min-height:44px}
+summary{cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--led)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+ol li{margin-bottom:.5rem}
+</style>
+<link rel="stylesheet" href="book.css">
+</head>
+<body><main>
+<p><a href="index.html">Contents</a> | <a href="chapter-4.html">Previous: Chapter 4</a></p>
+<header><h1>Functions</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
+<p>Chapter 5: reusing magic. For ages 11 to 12.</p>
+<h2>Python objectives</h2>
+<ul style="list-style:none;padding:0">
+<li><label><input type="checkbox"> I can define and call a function.</label></li>
+<li><label><input type="checkbox"> I can pass values into a function.</label></li>
+<li><label><input type="checkbox"> I can return a result.</label></li>
+<li><label><input type="checkbox"> I can reuse a function to control an LED.</label></li>
+</ul>
+<h2>What is a function?</h2>
+<p>A function is a named set of instructions, like a recipe. Write it once with <code>def</code>, then call it whenever you need it.</p>
+<pre>def greet(name):
+    print("Hello, " + name + "!")
+
+greet("Ayesha")</pre>
+<h2>Project: Magic Math Machine</h2>
+<pre>def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "cannot divide by zero"
+    return a / b
+
+num1 = int(input("First number: "))
+num2 = int(input("Second number: "))
+
+print("Sum:", add(num1, num2))
+print("Difference:", subtract(num1, num2))
+print("Product:", multiply(num1, num2))
+print("Quotient:", divide(num1, num2))</pre>
+<p><b>Your turn:</b> add a menu with if and elif so the user picks one operation.</p>
+<h2>Practical: your own blink()</h2>
+<p>Use the built-in LED and the helper program from Chapter 1.</p>
+<details class="box"><summary><b>Helper program (used in Chapters 1 to 11 and 16)</b></summary>
+<pre>void setup() {
+  pinMode(13, OUTPUT);
+  pinMode(2, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == '1') digitalWrite(13, HIGH);
+    if (c == '0') digitalWrite(13, LOW);
+    if (c == '?') {
+      Serial.print(digitalRead(2));
+      Serial.print(",");
+      Serial.println(analogRead(A0));
+    }
+  }
+}</pre></details>
+<p>Replace COM3 with your board's port.</p>
+<pre>import serial, time
+
+arduino = serial.Serial("COM3", 9600, timeout=1)
+time.sleep(2)
+
+def blink(times, wait):
+    for i in range(times):
+        arduino.write(b"1")
+        time.sleep(wait)
+        arduino.write(b"0")
+        time.sleep(wait)
+
+blink(3, 0.3)   # short signals
+time.sleep(1)
+blink(2, 1)     # long signals
+
+arduino.close()</pre>
+<p><b>Your turn:</b> make short_signal() and long_signal() functions, then invent a light code for a friend to read.</p>
+<p><b>No board?</b> Remove the serial and arduino lines, keep import time, and print "on" and "off".</p>
+<h2>Function order bug</h2>
+<pre>greet()
+
+def greet():
+    print("Hi!")</pre>
+<details class="box"><summary>Show the answer</summary><p>Python has not read the function yet, so it raises NameError. Move greet() below the definition.</p></details>
+<h2>Check yourself</h2>
+<div id="quiz"></div>
+<h2>Wrap-up</h2>
+<p>Functions let you write code once, reuse it with different values and get results back.</p>
+<details class="box"><summary><b>Teacher guide (about 60 minutes)</b></summary><p>10 minutes: recipes as functions. 20 minutes: math machine. 20 minutes: blink() in pairs. 10 minutes: bug and quiz.</p></details>
+<p><a href="index.html">Contents</a> | <a href="chapter-4.html">Previous: Chapter 4</a> | <a href="chapter-6.html">Next: Chapter 6</a></p>
+</main>
+<script>
+[["Which keyword creates a function?",["def","for","return"],0],["In def greet(name), what is name?",["A loop","A parameter","A library"],1],["What does return do?",["Sends a value back","Prints a value","Repeats code"],0],["How do you call a function named greet?",["def greet","greet()","call greet"],1]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
+document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
+</script>
+<script src="book.js"></script>
+</body></html>

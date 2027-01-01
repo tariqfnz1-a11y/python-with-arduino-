@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 2: Variables</title>
+<meta name="claude:search" content="A Python lesson on variables and data types with an ID card project, an Arduino LED practical and a quiz.">
+<style>
+:root{--bg:#eef6f7;--card:#fff;--ink:#10313a;--board:#00777f;--led:#e0262f;--line:#b9d5d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1.25rem}
+h1{font-size:2.4rem;line-height:1.1}h2{margin-top:2.5rem}
+.box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--board);border-radius:8px;padding:.4rem .8rem;margin:.2rem;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--led)}
+.on{background:var(--board);color:#fff}
+#bulb{width:70px;height:70px;border-radius:50% 50% 20% 20%;background:#7b5254;margin:1rem auto}
+#bulb.lit{background:var(--led);box-shadow:0 0 45px 15px var(--led)}
+pre{overflow-x:auto;background:#10313a;color:#e6f4f5;padding:1rem;border-radius:8px;font-size:.85rem}
+pre.mermaid{background:#fff;color:#10313a}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:.4rem}
+a{color:inherit}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<style>
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:46rem}
+header{background:#00545c;color:#fff;border-radius:20px;padding:1.5rem}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+header h1{font-size:clamp(2.6rem,11vw,4.5rem);margin:0}
+.bands{height:14px;width:190px;margin:1rem 0;border-radius:7px;background:linear-gradient(90deg,#d9b77e 20px,#d6212b 20px 40px,#d9b77e 40px 58px,#d6212b 58px 78px,#d9b77e 78px 96px,#7a4520 96px 116px,#d9b77e 116px 150px,#c9a227 150px 170px,#d9b77e 170px)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{background:#fff;color:#00444a;border-radius:99px;padding:.35rem .8rem;font-size:.9rem;text-decoration:none}
+h2{font-size:1.6rem;border-left:10px solid var(--led);padding-left:.7rem;scroll-margin-top:1rem}
+button,select,summary{min-height:44px}
+summary{cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--led)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+ol li{margin-bottom:.5rem}
+</style>
+<link rel="stylesheet" href="book.css">
+</head>
+<body><main>
+<p><a href="index.html">Contents</a> | <a href="chapter-1.html">Previous: Chapter 1</a></p>
+<header><h1>Variables</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
+<p>Chapter 2: the memory boxes of code. For ages 11 to 12.</p>
+<h2>Python objectives</h2>
+<ul style="list-style:none;padding:0">
+<li><label><input type="checkbox"> I can create and name a variable.</label></li>
+<li><label><input type="checkbox"> I can recognise int, float, str and bool.</label></li>
+<li><label><input type="checkbox"> I can change input into a number.</label></li>
+<li><label><input type="checkbox"> I can use variables to control an LED.</label></li>
+</ul>
+<h2>What is a variable?</h2>
+<p>A variable is a name for a value your program remembers, like a labelled box.</p>
+<pre>favorite_number = 7
+my_name = "Ali"
+is_sunny = True</pre>
+<h2>Naming rules</h2>
+<p>Use letters, numbers and underscores. Start with a letter or underscore. No spaces. Capital letters matter: MyName and myname are different. Avoid names Python already uses, such as print.</p>
+<h2>Data types</h2>
+<table><tr><td><b>int</b></td><td>Whole number: 11</td></tr><tr><td><b>float</b></td><td>Decimal number: 1.45</td></tr><tr><td><b>str</b></td><td>Text: "Lahore"</td></tr><tr><td><b>bool</b></td><td>True or False</td></tr></table>
+<p><code>input()</code> always gives text. Use <code>int()</code> or <code>float()</code> to make a number.</p>
+<h2>Project: digital ID card</h2>
+<pre>name = input("What is your name? ")
+age = int(input("How old are you? "))
+print("--- Digital ID card ---")
+print("Name:", name)
+print("Age:", age)</pre>
+<p><b>Your turn:</b> add a favourite subject. You may use a nickname instead of your real name.</p>
+<h2>Practical: set the blink times</h2>
+<p>Use the Arduino's built-in LED, with the same helper program as Chapter 1.</p>
+<details class="box"><summary><b>Helper program (used in Chapters 1 to 11 and 16)</b></summary>
+<pre>void setup() {
+  pinMode(13, OUTPUT);
+  pinMode(2, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == '1') digitalWrite(13, HIGH);
+    if (c == '0') digitalWrite(13, LOW);
+    if (c == '?') {
+      Serial.print(digitalRead(2));
+      Serial.print(",");
+      Serial.println(analogRead(A0));
+    }
+  }
+}</pre></details>
+<p>Replace COM3 with your board's port.</p>
+<pre>import serial, time
+
+arduino = serial.Serial("COM3", 9600, timeout=1)
+time.sleep(2)
+
+on_time = float(input("Seconds on: "))
+off_time = float(input("Seconds off: "))
+
+arduino.write(b"1")
+time.sleep(on_time)
+arduino.write(b"0")
+time.sleep(off_time)
+arduino.write(b"1")
+time.sleep(on_time)
+arduino.write(b"0")
+
+arduino.close()</pre>
+<p><b>Predict, then test:</b> enter 2 for on and 0.5 for off. What changes? Which lines repeat? Chapter 3 shows a shorter way.</p>
+<h2>Find the two bugs</h2>
+<pre>my school = "Global Elementary"
+print("I study at " + my_school)</pre>
+<details class="box"><summary>Show the answer</summary><p>The name has a space, and the two names do not match. Use my_school in both places.</p></details>
+<h2>Check yourself</h2>
+<div id="quiz"></div>
+<h2>Wrap-up</h2>
+<p>Variables remember values, each value has a type, and changing a variable can change what your Arduino does.</p>
+<details class="box"><summary><b>Teacher guide (about 60 minutes)</b></summary><p>10 minutes: labelled boxes. 20 minutes: ID card. 20 minutes: LED practical in pairs. 10 minutes: bugs and quiz. Without a board, students can print the two times.</p></details>
+<p><a href="index.html">Contents</a> | <a href="chapter-1.html">Previous: Chapter 1</a> | <a href="chapter-3.html">Next: Chapter 3</a></p>
+</main>
+<script>
+[["What type is 28.5?",["int","float","str"],1],["Which is a good variable name?",["2nd_score","my score","high_score"],2],["What type is False?",["bool","str","int"],0],["What does int(\"11\") give?",["The text 11","The number 11","An error"],1]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
+document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
+</script>
+<script src="book.js"></script>
+</body></html>

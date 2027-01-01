@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 6: What Is Arduino?</title>
+<meta name="claude:search" content="A lesson on the parts of an Arduino Uno and how Python talks to it, with a connection practical and a quiz.">
+<style>
+:root{--bg:#eef6f7;--card:#fff;--ink:#10313a;--board:#00777f;--led:#e0262f;--line:#b9d5d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1.25rem}
+h1{font-size:2.4rem;line-height:1.1}h2{margin-top:2.5rem}
+.box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--board);border-radius:8px;padding:.4rem .8rem;margin:.2rem;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--led)}
+.on{background:var(--board);color:#fff}
+#bulb{width:70px;height:70px;border-radius:50% 50% 20% 20%;background:#7b5254;margin:1rem auto}
+#bulb.lit{background:var(--led);box-shadow:0 0 45px 15px var(--led)}
+pre{overflow-x:auto;background:#10313a;color:#e6f4f5;padding:1rem;border-radius:8px;font-size:.85rem}
+pre.mermaid{background:#fff;color:#10313a}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:.4rem}
+a{color:inherit}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<style>
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:46rem}
+header{background:#00545c;color:#fff;border-radius:20px;padding:1.5rem}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+header h1{font-size:clamp(2.6rem,11vw,4.5rem);margin:0}
+.bands{height:14px;width:190px;margin:1rem 0;border-radius:7px;background:linear-gradient(90deg,#d9b77e 20px,#d6212b 20px 40px,#d9b77e 40px 58px,#d6212b 58px 78px,#d9b77e 78px 96px,#7a4520 96px 116px,#d9b77e 116px 150px,#c9a227 150px 170px,#d9b77e 170px)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{background:#fff;color:#00444a;border-radius:99px;padding:.35rem .8rem;font-size:.9rem;text-decoration:none}
+h2{font-size:1.6rem;border-left:10px solid var(--led);padding-left:.7rem;scroll-margin-top:1rem}
+button,select,summary{min-height:44px}
+summary{cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--led)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+ol li{margin-bottom:.5rem}
+</style>
+<link rel="stylesheet" href="book.css">
+</head>
+<body><main>
+<p><a href="index.html">Contents</a> | <a href="chapter-5.html">Previous: Chapter 5</a> | <a href="chapter-7.html">Next: Chapter 7</a></p>
+<header><h1>What is Arduino?</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
+<p>Chapter 6: the bridge between code and the real world. For ages 11 to 12.</p>
+<h2>Python objectives</h2>
+<ul style="list-style:none;padding:0">
+<li><label><input type="checkbox"> I can name the main parts of an Arduino Uno.</label></li>
+<li><label><input type="checkbox"> I can explain how Python talks to the board.</label></li>
+<li><label><input type="checkbox"> I can write a function that gets a reply.</label></li>
+</ul>
+<h2>A tiny computer</h2>
+<p>An Arduino is a board with a microcontroller. It reads signals, such as light levels, and sends signals, such as switching on an LED.</p>
+<h2>Explore the parts</h2>
+<figure style="margin:1rem 0"><img src="images/board.jpg" width="864" height="1152" alt="Labelled Arduino Uno showing USB port, power jack, reset button, digital, analog and power pins, LEDs, crystal, voltage regulator and microcontroller" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto;border-radius:8px"><figcaption>Illustration of an Arduino Uno. Boards vary.</figcaption></figure>
+
+<p>Tap a part to see what it does.</p>
+<details class="box"><summary><b>USB port</b></summary><p>Gives power and carries data to and from the computer.</p></details><details class="box"><summary><b>Power jack</b></summary><p>Lets the board use an external supply.</p></details><details class="box"><summary><b>Digital pins 0 to 13</b></summary><p>Send or read HIGH and LOW. Pins 0 and 1 are also used by USB communication.</p></details><details class="box"><summary><b>Analog pins A0 to A5</b></summary><p>Read values from 0 to 1023.</p></details><details class="box"><summary><b>GND</b></summary><p>Ground: the return path for electricity.</p></details><details class="box"><summary><b>Reset button</b></summary><p>Restarts the program.</p></details><details class="box"><summary><b>LED marked L</b></summary><p>A built-in test light on pin 13.</p></details><details class="box"><summary><b>Microcontroller</b></summary><p>The small brain that runs the program.</p></details>
+<h2>How Python talks to it</h2>
+<p>Python runs on your computer. The helper program runs on the Arduino. They send messages along the USB cable, one bit after another. This is called serial communication. Both sides use the same speed, 9600.</p>
+<p><b>You type code</b>, Python sends a character, the Arduino acts or replies.</p>
+<h2>Practical: say hello to your board</h2>
+<p>Connect the Arduino with an adult nearby. A power light should come on. Do not touch metal pins while it is powered.</p>
+<details class="box"><summary><b>Helper program (used in Chapters 1 to 11 and 16)</b></summary>
+<pre>void setup() {
+  pinMode(13, OUTPUT);
+  pinMode(2, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == '1') digitalWrite(13, HIGH);
+    if (c == '0') digitalWrite(13, LOW);
+    if (c == '?') {
+      Serial.print(digitalRead(2));
+      Serial.print(",");
+      Serial.println(analogRead(A0));
+    }
+  }
+}</pre></details>
+<p>Replace COM3 with your board's port.</p>
+<pre>import serial, time
+
+arduino = serial.Serial("COM3", 9600, timeout=1)
+time.sleep(2)
+
+def ask_board():
+    arduino.write(b"?")
+    return arduino.readline().decode().strip()
+
+reply = ask_board()
+
+if reply == "":
+    print("No reply. Check the port and helper program.")
+else:
+    print("The Arduino says:", reply)
+
+arduino.close()</pre>
+<p>The reply has two numbers: the button pin and pin A0. With nothing connected, they may change randomly.</p>
+<p><b>Your turn:</b> use a loop to ask five times. Do the numbers change?</p>
+<h2>Check yourself</h2>
+<div id="quiz"></div>
+<h2>Wrap-up</h2>
+<p>The Arduino connects your code to real parts, and Python talks to it using serial communication.</p>
+<details class="box"><summary><b>Teacher guide (about 60 minutes)</b></summary><p>15 minutes: explore a real board. 10 minutes: act out messages between Python and Arduino. 25 minutes: connection practical. 10 minutes: quiz.</p></details>
+<p><a href="index.html">Contents</a> | <a href="chapter-5.html">Previous: Chapter 5</a> | <a href="chapter-7.html">Next: Chapter 7</a></p>
+</main>
+<script>
+[["What is the small brain of an Arduino called?",["Microcontroller","Breadboard","Resistor"],0],["Which pins can read many values, such as brightness?",["GND","A0 to A5","USB"],1],["What does the reset button do?",["Deletes Python","Restarts the program","Charges the board"],1],["How does Python talk to the Arduino in this book?",["Serial communication over USB","A loudspeaker","The breadboard"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
+document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
+</script>
+<script src="book.js"></script>
+</body></html>

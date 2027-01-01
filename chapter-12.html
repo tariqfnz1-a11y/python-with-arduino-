@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 12: Electronic Dice</title>
+<meta name="claude:search" content="A Python electronic dice lesson with random numbers, seven LEDs, a push button and a quiz.">
+<style>
+:root{--bg:#eef6f7;--card:#fff;--ink:#10313a;--board:#00777f;--led:#e0262f;--line:#b9d5d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1.25rem}
+h1{font-size:2.4rem;line-height:1.1}h2{margin-top:2.5rem}
+.box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--board);border-radius:8px;padding:.4rem .8rem;margin:.2rem;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--led)}
+.on{background:var(--board);color:#fff}
+#bulb{width:70px;height:70px;border-radius:50% 50% 20% 20%;background:#7b5254;margin:1rem auto}
+#bulb.lit{background:var(--led);box-shadow:0 0 45px 15px var(--led)}
+pre{overflow-x:auto;background:#10313a;color:#e6f4f5;padding:1rem;border-radius:8px;font-size:.85rem}
+pre.mermaid{background:#fff;color:#10313a}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:.4rem}
+a{color:inherit}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<style>
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:46rem}
+header{background:#00545c;color:#fff;border-radius:20px;padding:1.5rem}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+header h1{font-size:clamp(2.6rem,11vw,4.5rem);margin:0}
+.bands{height:14px;width:190px;margin:1rem 0;border-radius:7px;background:linear-gradient(90deg,#d9b77e 20px,#d6212b 20px 40px,#d9b77e 40px 58px,#d6212b 58px 78px,#d9b77e 78px 96px,#7a4520 96px 116px,#d9b77e 116px 150px,#c9a227 150px 170px,#d9b77e 170px)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{background:#fff;color:#00444a;border-radius:99px;padding:.35rem .8rem;font-size:.9rem;text-decoration:none}
+h2{font-size:1.6rem;border-left:10px solid var(--led);padding-left:.7rem;scroll-margin-top:1rem}
+button,select,summary{min-height:44px}
+summary{cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--led)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+ol li{margin-bottom:.5rem}
+</style>
+<link rel="stylesheet" href="book.css">
+</head>
+<body><main>
+<p><a href="index.html">Contents</a> | <a href="chapter-11.html">Previous: Chapter 11</a> | <a href="chapter-13.html">Next: Chapter 13</a></p>
+<header><h1>Electronic dice</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
+<p>Chapter 12: let chance decide. For ages 11 to 12.</p>
+<h2>Python objectives</h2>
+<ul style="list-style:none;padding:0">
+<li><label><input type="checkbox"> I can make random numbers with the random module.</label></li>
+<li><label><input type="checkbox"> I can pick an item from a list.</label></li>
+<li><label><input type="checkbox"> I can roll the dice with a button.</label></li>
+</ul>
+<h2>Random numbers</h2>
+<pre>import random
+print(random.randint(1, 6))</pre>
+<p>Computers use a calculation to make numbers that seem random. These are called pseudo-random numbers.</p>
+<h2>Build the circuit</h2>
+<figure style="margin:1rem 0"><svg viewBox="0 0 360 414" role="img" aria-label="Electronic dice. The connections are listed below." style="width:100%;max-width:540px;background:#fff;border:1px solid #888;border-radius:8px;font:12px system-ui,sans-serif" fill="#111"><text x="6" y="19" font-weight="700">Arduino</text><text x="200" y="19" font-weight="700">Connect to</text><rect x="4" y="32" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="50">Pin 2</text><path d="M92 46H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="32" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="50" font-size="11">Left top LED (+)</text><rect x="4" y="70" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="88">Pin 3</text><path d="M92 84H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="70" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="88" font-size="11">Left middle LED (+)</text><rect x="4" y="108" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="126">Pin 4</text><path d="M92 122H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="108" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="126" font-size="11">Left bottom LED (+)</text><rect x="4" y="146" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="164">Pin 5</text><path d="M92 160H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="146" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="164" font-size="11">Centre LED (+)</text><rect x="4" y="184" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="202">Pin 6</text><path d="M92 198H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="184" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="202" font-size="11">Right top LED (+)</text><rect x="4" y="222" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="240">Pin 7</text><path d="M92 236H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="222" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="240" font-size="11">Right middle LED (+)</text><rect x="4" y="260" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="278">Pin 8</text><path d="M92 274H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="260" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="278" font-size="11">Right bottom LED (+)</text><rect x="4" y="298" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="316">GND</text><path d="M92 312H196" stroke="#222" stroke-width="3"/><rect x="196" y="298" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="316" font-size="11">Each LED (−): 7 resistors</text><rect x="118" y="303" width="52" height="18" fill="#e8c990" stroke="#222"/><text x="144" y="316" text-anchor="middle" font-size="11">220 Ω</text><rect x="4" y="336" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="354">Pin 9</text><path d="M92 350H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="336" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="354" font-size="11">Button corner A</text><rect x="4" y="374" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="392">GND</text><path d="M92 388H196" stroke="#222" stroke-width="3"/><rect x="196" y="374" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="392" font-size="11">Diagonal button corner</text></svg><figcaption><b>Diagram: Electronic dice.</b> This shows connections, not where parts sit on the breadboard. Repeated pin names share one connection.</figcaption><details><summary>Text description</summary><ul><li>Pin 2 connects to Left top LED (+).</li><li>Pin 3 connects to Left middle LED (+).</li><li>Pin 4 connects to Left bottom LED (+).</li><li>Pin 5 connects to Centre LED (+).</li><li>Pin 6 connects to Right top LED (+).</li><li>Pin 7 connects to Right middle LED (+).</li><li>Pin 8 connects to Right bottom LED (+).</li><li>GND connects through a 220 Ω resistor to Each LED (−): 7 resistors.</li><li>Pin 9 connects to Button corner A.</li><li>GND connects to Diagonal button corner.</li></ul></details></figure>
+
+<p>You need an Arduino Uno, breadboard, 7 LEDs, 7 resistors (220 Ω), a push button and jumper wires. Unplug USB while wiring.</p>
+<table><tr><th>Pin</th><th>LED position</th></tr><tr><td>2</td><td>Left, top</td></tr><tr><td>3</td><td>Left, middle</td></tr><tr><td>4</td><td>Left, bottom</td></tr><tr><td>5</td><td>Centre</td></tr><tr><td>6</td><td>Right, top</td></tr><tr><td>7</td><td>Right, middle</td></tr><tr><td>8</td><td>Right, bottom</td></tr></table>
+<p>For each LED, connect the pin to the long leg, and the short leg through its own resistor to GND. Connect the button between pin 9 and GND, using diagonally opposite corners.</p>
+<h2>Practical: roll it</h2>
+<p><b>Upload this new helper program.</b> It replaces the one from earlier chapters.</p>
+<pre>void setup() {
+  for (int pin = 2; pin <= 8; pin++) pinMode(pin, OUTPUT);
+  pinMode(9, INPUT_PULLUP);
+  Serial.begin(9600);
+}
+
+int led = 0;
+
+void loop() {
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == '?') {
+      Serial.println(digitalRead(9) == LOW);
+    } else if (c == '0' || c == '1') {
+      digitalWrite(2 + led, c == '1');
+      led = (led + 1) % 7;
+    }
+  }
+}</pre>
+<p>Each 0 or 1 sent by Python switches the next LED off or on. Now run Python, using your port in place of COM3.</p>
+<pre>import serial, time, random
+
+# position in this list: 0 is unused, then faces 1 to 6
+faces = ["0000000", "0001000", "1000001", "1001001",
+         "1010101", "1011101", "1110111"]
+
+arduino = serial.Serial("COM3", 9600, timeout=1)
+time.sleep(2)
+
+rolls = 0
+print("Press the button to roll.")
+while rolls < 5:
+    arduino.write(b"?")
+    pressed = arduino.readline().decode().strip()
+    if pressed == "1":
+        number = random.randint(1, 6)
+        arduino.write(faces[number].encode())
+        rolls = rolls + 1
+        print("Roll", rolls, "gives", number)
+        time.sleep(1)
+    time.sleep(0.05)
+
+arduino.write(faces[0].encode())
+arduino.close()</pre>
+<p><b>Your turn:</b> add up the five rolls and print the total.</p>
+<h2>Fix it</h2>
+<table><tr><td>Wrong pattern</td><td>Check each LED's pin and position.</td></tr><tr><td>Button does nothing</td><td>Check pin 9, GND and the diagonal corners.</td></tr></table>
+<h2>Check yourself</h2>
+<div id="quiz"></div>
+<details class="box"><summary><b>Teacher guide (about 75 minutes)</b></summary><p>10 minutes: chance and dice. 30 minutes: wiring in groups. 25 minutes: program and test. 10 minutes: quiz. To test wiring, change random.randint(1, 6) to one number, such as 6, and check the pattern.</p></details>
+<p><a href="index.html">Contents</a> | <a href="chapter-11.html">Previous: Chapter 11</a> | <a href="chapter-13.html">Next: Chapter 13</a></p>
+</main>
+<script>
+[["Which numbers can random.randint(1, 6) give?",["1 to 5","1 to 6","0 to 6"],1],["How many LEDs light for a 4?",["4","6","7"],0],["Which library chooses the number?",["time","serial","random"],2],["faces[1] lights which LED?",["The centre","The top left","All of them"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
+document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
+</script>
+<script src="book.js"></script>
+</body></html>

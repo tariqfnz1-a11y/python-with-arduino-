@@ -1,0 +1,10 @@
+.bar{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.6rem}
+.bar a,.bar button{font:inherit;font-size:.9rem;color:inherit;background:transparent;border:2px solid #00777f;border-radius:8px;padding:.3rem .7rem;min-height:44px;box-sizing:border-box;text-decoration:none;cursor:pointer}
+.skip{position:absolute;left:-999em}.skip:focus{position:static;display:block;text-align:center}
+:root{color-scheme:light dark}:root[data-theme="dark"]{color-scheme:dark}:root[data-theme="light"]{color-scheme:light}
+.done::after{content:" \2713 completed"}
+footer{text-align:center;font-size:.85rem;padding:1.5rem}
+img,table{max-width:100%}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.bar,nav,.skip,#quiz button{break-inside:avoid}.bar,nav,.skip{display:none!important}pre{white-space:pre-wrap}}
+@media(max-width:480px){td,th{font-size:.85em;overflow-wrap:anywhere}}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 8: Inputs and Outputs</title>
+<meta name="claude:search" content="An interactive Arduino lesson on digital and analog inputs, with a virtual button, a sensor slider and a quiz.">
+<style>
+:root{--bg:#eef6f7;--card:#fff;--ink:#10313a;--board:#00777f;--led:#e0262f;--line:#b9d5d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:42rem;margin:auto;padding:1.25rem}
+h1{font-size:2.4rem;line-height:1.1}h2{margin-top:2.5rem}
+.box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:1rem}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--board);border-radius:8px;padding:.4rem .8rem;margin:.2rem;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--led)}
+.on{background:var(--board);color:#fff}
+#bulb{width:70px;height:70px;border-radius:50% 50% 20% 20%;background:#7b5254;margin:1rem auto}
+#bulb.lit{background:var(--led);box-shadow:0 0 45px 15px var(--led)}
+pre{overflow-x:auto;background:#10313a;color:#e6f4f5;padding:1rem;border-radius:8px;font-size:.85rem}
+pre.mermaid{background:#fff;color:#10313a}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:.4rem}
+a{color:inherit}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+<style>
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:46rem}
+header{background:#00545c;color:#fff;border-radius:20px;padding:1.5rem}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+header h1{font-size:clamp(2.6rem,11vw,4.5rem);margin:0}
+.bands{height:14px;width:190px;margin:1rem 0;border-radius:7px;background:linear-gradient(90deg,#d9b77e 20px,#d6212b 20px 40px,#d9b77e 40px 58px,#d6212b 58px 78px,#d9b77e 78px 96px,#7a4520 96px 116px,#d9b77e 116px 150px,#c9a227 150px 170px,#d9b77e 170px)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav a{background:#fff;color:#00444a;border-radius:99px;padding:.35rem .8rem;font-size:.9rem;text-decoration:none}
+h2{font-size:1.6rem;border-left:10px solid var(--led);padding-left:.7rem;scroll-margin-top:1rem}
+button,select,summary{min-height:44px}
+summary{cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--led)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+ol li{margin-bottom:.5rem}
+</style>
+<link rel="stylesheet" href="book.css">
+</head>
+<body><main>
+<p><a href="index.html">Contents</a> | <a href="chapter-7.html">Previous: Chapter 7</a> | <a href="chapter-9.html">Next: Chapter 9</a></p>
+<header><h1>Inputs and outputs</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
+<p>Chapter 8: your Arduino listens (input) and responds (output). For ages 11 to 12.</p>
+
+<h2>Python objectives</h2>
+<p>Main practical: <b>Python: read and decide</b>. Tick each one when you can do it.</p>
+<ul style="list-style:none;padding:0"><li><label><input type="checkbox"> I can read data from an Arduino in Python.</label></li><li><label><input type="checkbox"> I can split text and change it to a number.</label></li><li><label><input type="checkbox"> I can make decisions with if, elif and else.</label></li><li><label><input type="checkbox"> I can explain the difference between an input and an output.</label></li></ul>
+<h2>Digital or analog?</h2>
+<table>
+<tr><td><b>Digital</b></td><td>Two states: HIGH or LOW. Example: a button.</td></tr>
+<tr><td><b>Analog</b></td><td>Many values. An Uno reads pins A0 to A5 as 0 to 1023. Example: a light sensor.</td></tr>
+</table>
+<p>Not every sensor is analog. A motion sensor, for example, sends a digital signal.</p>
+
+<h2>Try a virtual button</h2>
+<div class="box"><button id="push" aria-pressed="false">Button: released</button><div id="bulb" aria-hidden="true"></div><p id="d" aria-live="polite">Input LOW, so the LED is off.</p></div>
+
+<h2>Build the button circuit</h2>
+<figure style="margin:1rem 0"><img src="images/button.png" width="720" height="560" alt="Button across the gap in rows 5 to 7. 5V joins row 5 on the right. Pin 2 joins row 7 on the left. A 10 kilohm resistor joins row 7 to row 11, which is wired to GND" loading="lazy" style="display:block;width:100%;max-width:520px;height:auto;border-radius:8px"><figcaption>One working layout for the button input. Keep the LED wired as in the diagram below.</figcaption></figure>
+
+<figure style="margin:1rem 0"><svg viewBox="0 0 360 224" role="img" aria-label="Button and LED. The connections are listed below." style="width:100%;max-width:540px;background:#fff;border:1px solid #888;border-radius:8px;font:12px system-ui,sans-serif" fill="#111"><text x="6" y="19" font-weight="700">Arduino</text><text x="200" y="19" font-weight="700">Connect to</text><rect x="4" y="32" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="50">Pin 13</text><path d="M92 46H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="32" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="50" font-size="11">LED long leg (+)</text><rect x="4" y="70" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="88">GND</text><path d="M92 84H196" stroke="#222" stroke-width="3"/><rect x="196" y="70" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="88" font-size="11">LED short leg (−)</text><rect x="118" y="75" width="52" height="18" fill="#e8c990" stroke="#222"/><text x="144" y="88" text-anchor="middle" font-size="11">220 Ω</text><rect x="4" y="108" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="126">5V</text><path d="M92 122H196" stroke="#c4161c" stroke-width="3"/><rect x="196" y="108" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="126" font-size="11">Button corner A</text><rect x="4" y="146" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="164">Pin 2</text><path d="M92 160H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="146" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="164" font-size="11">Diagonal corner B</text><rect x="4" y="184" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="202">GND</text><path d="M92 198H196" stroke="#222" stroke-width="3"/><rect x="196" y="184" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="202" font-size="11">Corner B (pull-down)</text><rect x="118" y="189" width="52" height="18" fill="#e8c990" stroke="#222"/><text x="144" y="202" text-anchor="middle" font-size="11">10 kΩ</text></svg><figcaption><b>Diagram: Button and LED.</b> This shows connections, not where parts sit on the breadboard. Repeated pin names share one connection.</figcaption><details><summary>Text description</summary><ul><li>Pin 13 connects to LED long leg (+).</li><li>GND connects through a 220 Ω resistor to LED short leg (−).</li><li>5V connects to Button corner A.</li><li>Pin 2 connects to Diagonal corner B.</li><li>GND connects through a 10 kΩ resistor to Corner B (pull-down).</li></ul></details></figure>
+
+<p>You need an Arduino Uno, breadboard, LED, push button, 220 Ω resistor, 10 kΩ resistor and jumper wires. Unplug the USB cable while wiring.</p>
+<ol>
+<li>Connect pin 13 to the LED's long leg. Connect the short leg through the 220 Ω resistor to GND.</li>
+<li>Place the button across the middle gap of the breadboard.</li>
+<li>Connect one corner of the button to 5V.</li>
+<li>Connect the diagonally opposite corner to pin 2.</li>
+<li>Connect the 10 kΩ resistor from that pin 2 side to GND. This "pull-down" resistor keeps the input LOW when nobody is pressing.</li>
+</ol>
+<pre>void setup() {
+  pinMode(13, OUTPUT);
+  pinMode(2, INPUT);
+}
+
+void loop() {
+  if (digitalRead(2) == HIGH) {
+    digitalWrite(13, HIGH);
+  } else {
+    digitalWrite(13, LOW);
+  }
+}</pre>
+<p><b>In Tinkercad:</b> create a circuit, add the parts, wire them as above, choose Code then Text, paste the program and click Start Simulation. Click the button to test it.</p>
+
+<h2>Try a virtual sensor</h2>
+<figure style="margin:1rem 0"><svg viewBox="0 0 360 148" role="img" aria-label="Potentiometer (keep the LED wired). The connections are listed below." style="width:100%;max-width:540px;background:#fff;border:1px solid #888;border-radius:8px;font:12px system-ui,sans-serif" fill="#111"><text x="6" y="19" font-weight="700">Arduino</text><text x="200" y="19" font-weight="700">Connect to</text><rect x="4" y="32" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="50">5V</text><path d="M92 46H196" stroke="#c4161c" stroke-width="3"/><rect x="196" y="32" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="50" font-size="11">Outer leg 1</text><rect x="4" y="70" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="88">A0</text><path d="M92 84H196" stroke="#0067b1" stroke-width="3"/><rect x="196" y="70" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="88" font-size="11">Middle leg</text><rect x="4" y="108" width="88" height="28" rx="5" fill="#d8f0f2" stroke="#00777f"/><text x="10" y="126">GND</text><path d="M92 122H196" stroke="#222" stroke-width="3"/><rect x="196" y="108" width="160" height="28" rx="5" fill="#fff4d6" stroke="#8a6d1d"/><text x="201" y="126" font-size="11">Outer leg 2</text></svg><figcaption><b>Diagram: Potentiometer (keep the LED wired).</b> This shows connections, not where parts sit on the breadboard. Repeated pin names share one connection.</figcaption><details><summary>Text description</summary><ul><li>5V connects to Outer leg 1.</li><li>A0 connects to Middle leg.</li><li>GND connects to Outer leg 2.</li></ul></details></figure>
+
+<div class="box"><label for="val">Reading: <b id="n">200</b></label><input type="range" id="val" min="0" max="1023" value="200"><p id="a" aria-live="polite"></p></div>
+<p>To build this, use a potentiometer (a turning knob): outer legs to 5V and GND, middle leg to A0. Keep the LED from the button circuit.</p>
+<pre>void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  int value = analogRead(A0);
+  digitalWrite(13, value > 512);
+}</pre>
+
+<h2>Python: read and decide</h2>
+<p>The Arduino needs a small helper program, written in Arduino code. Upload it once, using the Arduino IDE. After that, you write Python.</p>
+<details class="box"><summary><b>Helper program (used in Chapters 1 to 11 and 16)</b></summary>
+<pre>void setup() {
+  pinMode(13, OUTPUT);
+  pinMode(2, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == '1') digitalWrite(13, HIGH);
+    if (c == '0') digitalWrite(13, LOW);
+    if (c == '?') {
+      Serial.print(digitalRead(2));
+      Serial.print(",");
+      Serial.println(analogRead(A0));
+    }
+  }
+}</pre></details>
+<p>Install the library once: <code>pip install pyserial</code>. Replace COM3 with your board's port (the Arduino IDE shows it). Close the Serial Monitor before running Python, and do not name your file serial.py.</p>
+<p>Wire the button circuit first. The sensor reading means something only when the potentiometer is connected to A0.</p>
+<pre>import serial, time
+
+arduino = serial.Serial("COM3", 9600, timeout=1)
+time.sleep(2)
+
+for turn in range(100):
+    arduino.write(b"?")
+    button, value = arduino.readline().decode().strip().split(",")
+    if button == "1":
+        arduino.write(b"1")
+        print("Button pressed")
+    else:
+        arduino.write(b"0")
+        print("Sensor reading:", int(value))
+    time.sleep(0.2)
+
+arduino.close()</pre>
+<p><b>Python you are learning:</b> loops, <code>if</code> and <code>else</code>, splitting text and changing it to a number.</p>
+<p><b>Your turn:</b> use <code>elif</code> to light the LED when the reading is above 512.</p>
+
+<h2>Fix it</h2>
+<table>
+<tr><td>LED never lights</td><td>Check the LED direction and pin numbers.</td></tr>
+<tr><td>LED always on</td><td>Use diagonal button corners.</td></tr>
+<tr><td>LED flickers by itself</td><td>Check the 10 kΩ resistor and loose wires.</td></tr>
+</table>
+
+<h2>Check yourself</h2>
+<div id="quiz"></div>
+
+<details class="box"><summary><b>Teacher guide (about 60 minutes)</b></summary>
+<p>10 minutes: sort everyday examples into input and output. 35 minutes: build and test in pairs. 15 minutes: quiz and discussion.</p>
+<p><b>Extra challenge:</b> make the LED turn off, not on, while the button is pressed. <b>Answer:</b> swap HIGH and LOW inside the two digitalWrite lines.</p>
+</details>
+<p><a href="index.html">Contents</a> | <a href="chapter-7.html">Previous: Chapter 7</a> | <a href="chapter-9.html">Next: Chapter 9</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let on=false;
+$("push").onclick=()=>{on=!on;$("push").setAttribute("aria-pressed",on);$("push").textContent="Button: "+(on?"held down":"released");$("bulb").className=on?"lit":"";$("d").textContent=on?"Input HIGH, so the LED is on.":"Input LOW, so the LED is off."};
+function read(){const v=+$("val").value;$("n").textContent=v;$("a").textContent=v>512?"Above 512: LED on.":"512 or below: LED off."}
+$("val").oninput=read;read();
+[["Which is a digital input?",["A push button","A turning knob","An LED"],0],["What does digitalRead() do?",["Turns a pin on","Reads HIGH or LOW","Waits"],1],["What is the highest analogRead() value on an Uno?",["100","255","1023"],2],["Why use the 10 k\u03a9 resistor?",["To keep the input LOW when released","To make the LED brighter","To store code"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";d.innerHTML="<p><b>"+q+"</b></p>";const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);$("quiz").append(d)});
+document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
+</script>
+<script src="book.js"></script>
+</body></html>
