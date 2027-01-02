@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-12.html">Previous: Chapter 12</a> | <a href="chapter-14.html">Next: Chapter 14</a></p>
 <header><h1>Alarm system</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 13: detect, alert and record. For ages 11 to 12.</p>
+<p><b>Level: Stretch project</b></p>
+<p>Chapter 13: detect, alert and record. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can respond to a sensor event.</label></li>
@@ -109,6 +110,21 @@ arduino.close()</pre>
 <p><b>Your turn:</b> change the cooldown and watch time. Then store each alert time in a list and print the list at the end.</p>
 <h2>Fix false alarms</h2>
 <table><tr><td>Alerts when nobody moves</td><td>Wait longer, adjust sensitivity and move away from heat or sunlight.</td></tr><tr><td>No alerts</td><td>Check the OUT wire on pin 2.</td></tr><tr><td>Buzzer always sounds</td><td>Some modules switch on with LOW. Swap b"1" and b"0" in Python.</td></tr></table>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=3gj_68ywod4" target="_blank" rel="noopener">PIR motion sensor (Science Buddies)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Connect a PIR sensor and a buzzer.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>time.time() measures elapsed seconds: <code>time.time() - last_alarm</code></li><li>A counter keeps a total: <code>count = count + 1</code></li><li>and needs both conditions to be true: <code>a and b</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Save alert times to a CSV file.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Think about privacy</h2>
@@ -120,5 +136,6 @@ arduino.close()</pre>
 [["What does a PIR sensor help detect?",["Movement of warm bodies","Soil moisture","Loudness"],0],["Which part makes the sound?",["PIR sensor","Buzzer","Resistor"],1],["What does the cooldown do?",["Cools the board","Waits before the next alert","Turns off Python"],1],["What does count = count + 1 do?",["Adds one to the total","Resets the total","Prints one"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-11.html">Previous: Chapter 11</a> | <a href="chapter-13.html">Next: Chapter 13</a></p>
 <header><h1>Electronic dice</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 12: let chance decide. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 12: let chance decide. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can make random numbers with the random module.</label></li>
@@ -111,6 +112,21 @@ arduino.close()</pre>
 <p><b>Your turn:</b> add up the five rolls and print the total.</p>
 <h2>Fix it</h2>
 <table><tr><td>Wrong pattern</td><td>Check each LED's pin and position.</td></tr><tr><td>Button does nothing</td><td>Check pin 9, GND and the diagonal corners.</td></tr></table>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=CHSMzgWVTz8" target="_blank" rel="noopener">Python dice roll game</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Wire seven LEDs and test one dice pattern.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>random.randint() picks a whole number: <code>random.randint(1, 6)</code></li><li>A list holds items in order: <code>faces[number]</code></li><li>List positions start at 0: <code>faces[0]</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Count how often each face appears using a dictionary.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <details class="box"><summary><b>Teacher guide (about 75 minutes)</b></summary><p>10 minutes: chance and dice. 30 minutes: wiring in groups. 25 minutes: program and test. 10 minutes: quiz. To test wiring, change random.randint(1, 6) to one number, such as 6, and check the pattern.</p></details>
@@ -120,5 +136,6 @@ arduino.close()</pre>
 [["Which numbers can random.randint(1, 6) give?",["1 to 5","1 to 6","0 to 6"],1],["How many LEDs light for a 4?",["4","6","7"],0],["Which library chooses the number?",["time","serial","random"],2],["faces[1] lights which LED?",["The centre","The top left","All of them"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

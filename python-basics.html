@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python basics</title><link rel="stylesheet" href="book.css"><style>body{font:18px/1.6 system-ui,sans-serif;max-width:46rem;margin:auto;padding:1rem}pre{background:#10313a;color:#e6f4f5;padding:1rem;border-radius:8px;overflow-x:auto}button{font:inherit;min-height:44px}summary{cursor:pointer;min-height:44px}</style></head><body><main><h1>Python basics</h1><p>For each idea: read, predict, press "Practise this code", press Run, then change one thing. The analogies are helpful pictures, not exact descriptions.</p><h2>1. Giving instructions</h2><p><b>Think of it like this:</b> A program is like a recipe: the computer follows the steps in order.</p><pre>print(&quot;Wash hands&quot;)
+print(&quot;Mix flour&quot;)
+print(&quot;Bake&quot;)</pre><details><summary>What prints first?</summary><p>Wash hands</p></details><h2>2. Variables</h2><p><b>Think of it like this:</b> A variable is like a labelled box. You can put a new value in it.</p><pre>score = 5
+score = score + 2
+print(score)</pre><details><summary>What will this print?</summary><p>7</p></details><h2>3. Input and types</h2><p><b>Think of it like this:</b> input() is like a form to fill in. The answer arrives as text, so change it before doing sums.</p><pre>name = input(&quot;Name? &quot;)
+age = int(input(&quot;Age? &quot;))
+print(name, &quot;will be&quot;, age + 1)</pre><details><summary>Why do we use int()?</summary><p>To turn the text into a whole number.</p></details><h2>4. Decisions</h2><p><b>Think of it like this:</b> if and else are like a fork in a road: you take one path.</p><pre>rain = True
+if rain:
+    print(&quot;Take an umbrella&quot;)
+else:
+    print(&quot;Wear a hat&quot;)</pre><details><summary>Change True to False. What happens?</summary><p>It prints Wear a hat.</p></details><h2>5. Loops</h2><p><b>Think of it like this:</b> A loop is like running laps: repeat the same route.</p><pre>for lap in range(1, 4):
+    print(&quot;Lap&quot;, lap)</pre><details><summary>How many laps are there?</summary><p>Three: 1, 2 and 3.</p></details><h2>6. Lists</h2><p><b>Think of it like this:</b> A list is like a train with numbered carriages. Counting starts at 0.</p><pre>fruit = [&quot;mango&quot;, &quot;apple&quot;, &quot;date&quot;]
+fruit.append(&quot;fig&quot;)
+print(fruit[0])
+print(len(fruit))</pre><details><summary>What is fruit[1]?</summary><p>apple</p></details><h2>7. Dictionaries</h2><p><b>Think of it like this:</b> A dictionary is like a contacts list: look up a name to find its value.</p><pre>reading = {&quot;light&quot;: 420, &quot;temperature&quot;: 24}
+print(reading[&quot;light&quot;])
+reading[&quot;light&quot;] = 300
+print(reading)</pre><details><summary>What is the key for 24?</summary><p>temperature</p></details><h2>8. Functions</h2><p><b>Think of it like this:</b> A function is like a juice machine: put something in and get a result out.</p><pre>def double(number):
+    return number * 2
+
+print(double(4))
+print(double(10))</pre><details><summary>What does double(6) return?</summary><p>12</p></details><h2>9. Errors</h2><p><b>Think of it like this:</b> An error message is like a road sign: it tells you where to look.</p><pre>text = &quot;ten&quot;
+try:
+    print(int(text) + 1)
+except ValueError:
+    print(&quot;Please use digits&quot;)</pre><details><summary>Change ten to 10. What prints?</summary><p>11</p></details><h2>Amazing Python facts</h2>
+<ul>
+<li><b>A holiday project:</b> Guido van Rossum, a Dutch programmer, began writing Python over Christmas in 1989.</li>
+<li><b>Released in 1991:</b> the first public version came out before most of today's school students were born.</li>
+<li><b>Not named after the snake:</b> the name comes from the British comedy group Monty Python.</li>
+<li><b>A big upgrade:</b> Python 3 arrived in 2008. Python 2 stopped receiving official support in 2020.</li>
+<li><b>Beyond the classroom:</b> people use Python in websites, science, games, automation and artificial intelligence.</li>
+<li><b>A hidden surprise:</b> on a computer with a web browser, typing <code>import antigravity</code> in Python opens a comic.</li>
+</ul>
+<h2>Python in figures</h2>
+<p>Top four languages in the <a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE index</a>, December 2026:</p>
+<p style="margin:.4rem 0">Python: 22.49%<span style="display:block;height:14px;width:89.96%;background:#00777f;border-radius:4px"></span></p><p style="margin:.4rem 0">C: 12.13%<span style="display:block;height:14px;width:48.52%;background:#00777f;border-radius:4px"></span></p><p style="margin:.4rem 0">Java: 9.39%<span style="display:block;height:14px;width:37.56%;background:#00777f;border-radius:4px"></span></p><p style="margin:.4rem 0">C++: 8.04%<span style="display:block;height:14px;width:32.16%;background:#00777f;border-radius:4px"></span></p><p>TIOBE estimates popularity from sources such as search results, courses and skilled engineers. It does not count every programmer or say which language is best, and the figures change monthly.</p>
+<p><b>Think:</b> About how many times bigger is Python's rating than C's?</p><details><summary>Show the answer</summary><p>22.49 ÷ 12.13 is about 1.85, so nearly twice.</p></details>
+<h2>Your turn</h2><p>Make a list of three hobbies, loop through it, and write a function that greets you by name.</p><p><a href="chapter-1.html">Start Chapter 1</a></p></main><script src="practice.js"></script><script src="book.js"></script></body></html>

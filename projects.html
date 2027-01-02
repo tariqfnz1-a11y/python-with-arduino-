@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projects for ages 12 to 15</title><link rel="stylesheet" href="book.css"><style>body{max-width:46rem;margin:auto;padding:1rem}pre{overflow-x:auto}button{font:inherit;min-height:44px}</style></head><body><main><h1>Projects for ages 12 to 15</h1><p>Use the button circuit from Chapter 8 and the light sensor from Chapter 10, with the helper program and <a href="myboard.py" download>myboard.py</a>. Or try each one with the pretend board below. Plan, predict, run, test and explain.</p><h2>Reaction timer</h2><p>Skills: Functions, random and time</p><pre>import myboard, time, random
+
+time.sleep(random.uniform(1, 3))
+myboard.led_on()
+start = time.time()
+while not myboard.button_pressed():
+    time.sleep(0.05)
+myboard.led_off()
+print(f&quot;Reaction time: {time.time() - start:.2f} s&quot;)</pre><p><b>Your turn:</b> Play five rounds, store the times and report the best. Detect pressing too early.</p><h2>Morse messenger</h2><p>Skills: Dictionaries, strings and nested loops</p><pre>import myboard, time
+
+code = {&quot;S&quot;: &quot;...&quot;, &quot;O&quot;: &quot;---&quot;, &quot;E&quot;: &quot;.&quot;, &quot;T&quot;: &quot;-&quot;}
+word = input(&quot;Word using S, O, E, T: &quot;).upper()
+
+for letter in word:
+    if letter in code:
+        for mark in code[letter]:
+            myboard.led_on()
+            time.sleep(0.3 if mark == &quot;.&quot; else 0.8)
+            myboard.led_off()
+            time.sleep(0.3)
+        time.sleep(0.8)
+    else:
+        print(f&quot;No code for {letter}&quot;)</pre><p><b>Your turn:</b> Add the whole alphabet and print each letter as it is sent.</p><h2>Light data logger</h2><p>Skills: Lists and data analysis</p><pre>import myboard, time
+
+readings = []
+for i in range(6):
+    value = myboard.light()
+    readings.append(value)
+    print(f&quot;Reading {i + 1}: {value}&quot;)
+    time.sleep(0.5)
+
+average = sum(readings) / len(readings)
+print(f&quot;Lowest {min(readings)}, highest {max(readings)}, average {average:.1f}&quot;)</pre><p><b>Your turn:</b> Save the data to CSV, draw a chart in a spreadsheet and explain the pattern.</p><h2>How to assess</h2><ul><li>The program works and handles unusual input.</li><li>Names are clear and repeated steps use functions.</li><li>The student records tests and explains one improvement.</li></ul></main><script src="practice.js"></script><script src="book.js"></script></body></html>

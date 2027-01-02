@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a></p>
 <header><h1>Welcome to Python</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 1. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 1. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can explain what coding is.</label></li>
@@ -86,29 +87,43 @@ void loop() {
     }
   }
 }</pre></details>
-<p>In a command window, install the library: <code>pip install pyserial</code>. Replace COM3 with your board's port. Do not name your file serial.py.</p>
-<pre>import serial, time
+<p>Download <a href="myboard.py" download>myboard.py</a>, change COM3 inside it to your port, and save it beside your program. It handles the connection, so you can write <code>led_on()</code> and <code>led_off()</code>.</p>
+<p>In a command window, install the library: <code>pip install pyserial</code>. Do not name your file serial.py.</p>
+<pre>import myboard
 
-arduino = serial.Serial("COM3", 9600, timeout=1)
-time.sleep(2)  # wait for the board to restart
 
 name = input("What is your name? ")
 print("Hello, " + name + "!")
 
 input("Press Enter to switch the light on.")
-arduino.write(b"1")
+myboard.led_on()
 print("The LED is on.")
 
 input("Press Enter to switch it off.")
-arduino.write(b"0")
+myboard.led_off()
 print("Well done, " + name + "!")
 
-arduino.close()</pre>
+myboard.close()</pre>
 <p><b>Your turn:</b> ask for the student's favourite colour and print a sentence using it.</p>
-<p><b>No board?</b> Remove every line that uses serial, time or arduino. The messages will still work.</p>
+<p><b>No board?</b> Use the practice area below, which has a pretend board.</p>
 <h2>Find the bug</h2>
 <pre>print("Hello, world!)</pre>
 <details class="box"><summary>Show the answer</summary><p>The closing quotation mark is missing: print("Hello, world!")</p></details>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=Sg4GMVMdOPo" target="_blank" rel="noopener">Start coding with Python (Bro Code)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Blink the built-in LED on pin 13 and change the delay.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book.</p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>print() shows a message: <code>print(&quot;Hello&quot;)</code></li><li>input() asks a question and gives back text: <code>name = input(&quot;Name? &quot;)</code></li><li>+ joins pieces of text: <code>&quot;Hi &quot; + name</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Format a greeting with an f-string that uses two answers.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Wrap-up</h2>
@@ -120,5 +135,6 @@ arduino.close()</pre>
 [["What does print(5 + 5) show?",["5 + 5","10","55"],1],["Which command asks the user a question?",["input()","print()","close()"],0],["What does print(\"Python\" + \" \" + \"Rocks!\") show?",["PythonRocks!","Python + Rocks!","Python Rocks!"],2]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

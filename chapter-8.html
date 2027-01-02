@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-7.html">Previous: Chapter 7</a> | <a href="chapter-9.html">Next: Chapter 9</a></p>
 <header><h1>Inputs and outputs</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 8: your Arduino listens (input) and responds (output). For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 8: your Arduino listens (input) and responds (output). For ages 12 to 15.</p>
 
 <h2>Python objectives</h2>
 <p>Main practical: <b>Python: read and decide</b>. Tick each one when you can do it.</p>
@@ -151,6 +152,21 @@ arduino.close()</pre>
 <tr><td>LED flickers by itself</td><td>Check the 10 kΩ resistor and loose wires.</td></tr>
 </table>
 
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=yBgMJssXqHY" target="_blank" rel="noopener">Use a button (Science Buddies)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Build the button circuit and press the button.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>split() breaks text into parts: <code>&quot;1,300&quot;.split(&quot;,&quot;)</code></li><li>Conditions respond to inputs: <code>if button == &quot;1&quot;:</code></li><li>int() lets you compare readings: <code>int(value) &gt; 512</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Toggle the LED once for each new button press.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 
@@ -169,5 +185,6 @@ $("val").oninput=read;read();
 [["Which is a digital input?",["A push button","A turning knob","An LED"],0],["What does digitalRead() do?",["Turns a pin on","Reads HIGH or LOW","Waits"],1],["What is the highest analogRead() value on an Uno?",["100","255","1023"],2],["Why use the 10 k\u03a9 resistor?",["To keep the input LOW when released","To make the LED brighter","To store code"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";d.innerHTML="<p><b>"+q+"</b></p>";const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);$("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

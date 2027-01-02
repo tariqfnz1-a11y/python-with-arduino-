@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-13.html">Previous: Chapter 13</a> | <a href="chapter-15.html">Next: Chapter 15</a></p>
 <header><h1>Weather station</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 14: measure, store and compare. For ages 11 to 12.</p>
+<p><b>Level: Stretch project</b></p>
+<p>Chapter 14: measure, store and compare. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can add readings to a list.</label></li>
@@ -116,6 +117,21 @@ if temperatures:
 
 arduino.close()</pre>
 <p><b>Your turn:</b> print the highest and lowest temperatures with max() and min().</p>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=6pXAaphQnzs" target="_blank" rel="noopener">DHT11 temperature and humidity sensor</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Practise reading temperature with a TMP36 sensor. Its wiring and code differ from the DHT11.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>append() adds to a list: <code>temperatures.append(23.5)</code></li><li>sum() and len() give an average: <code>sum(t) / len(t)</code></li><li>with open() writes a file safely: <code>with open(&quot;weather.csv&quot;, &quot;w&quot;) as file:</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Read your CSV file back and find the highest temperature.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Think about it</h2>
@@ -127,5 +143,6 @@ arduino.close()</pre>
 [["What does a DHT11 measure?",["Temperature and humidity","Light and sound","Distance"],0],["What does append() do?",["Deletes a list","Adds an item to a list","Opens a file"],1],["What does len(temperatures) give?",["The number of items","The average","The highest value"],0],["Why wait between DHT11 readings?",["The sensor is slow","The file is full","To charge the board"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

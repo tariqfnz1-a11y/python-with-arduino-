@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Core skills: lists and logic</title><link rel="stylesheet" href="book.css"><style>body{max-width:46rem;margin:auto;padding:1rem}pre{overflow-x:auto}button{font:inherit;min-height:44px}</style></head><body><main><h1>Core skills: lists and logic</h1><p>Study this after Chapter 4.</p><h2>Lists</h2><p>A list keeps several values in order. You can add, change and loop through them.</p><pre>times = [0.5, 1.0, 0.2]
+times.append(0.8)
+times[0] = 0.4
+for t in times:
+    print(t)
+print(len(times), max(times), sum(times))</pre><p><b>Your turn:</b> Ask for three scores, store them and print the average.</p><h2>and, or, not</h2><p>and needs both to be true. or needs at least one. not reverses True and False.</p><pre>dark = True
+pressed = False
+print(dark and pressed)
+print(dark or pressed)
+print(not pressed)
+age = 13
+if age &gt;= 12 and age &lt;= 15:
+    print(&quot;This book is for you&quot;)</pre><p><b>Your turn:</b> Print "Go" only if it is not raining and you have your bag.</p><p><a href="chapter-5.html">Continue to Chapter 5</a></p></main><script src="practice.js"></script><script src="book.js"></script></body></html>

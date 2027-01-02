@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-4.html">Previous: Chapter 4</a></p>
 <header><h1>Functions</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 5: reusing magic. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 5: reusing magic. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can define and call a function.</label></li>
@@ -129,6 +130,21 @@ arduino.close()</pre>
 def greet():
     print("Hi!")</pre>
 <details class="box"><summary>Show the answer</summary><p>Python has not read the function yet, so it raises NameError. Move greet() below the definition.</p></details>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=89cGQjB5R4M" target="_blank" rel="noopener">Python functions (Bro Code)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Write a blink function and call it twice.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book.</p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>def creates a function: <code>def greet(name):</code></li><li>Parameters pass values in: <code>greet(&quot;Ali&quot;)</code></li><li>return sends a result back: <code>return a + b</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Give blink() a default wait time and return the total seconds.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Wrap-up</h2>
@@ -140,5 +156,6 @@ def greet():
 [["Which keyword creates a function?",["def","for","return"],0],["In def greet(name), what is name?",["A loop","A parameter","A library"],1],["What does return do?",["Sends a value back","Prints a value","Repeats code"],0],["How do you call a function named greet?",["def greet","greet()","call greet"],1]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

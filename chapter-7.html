@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 7: Light It Up</title>
-<meta name="claude:search" content="An interactive Arduino lesson for ages 11 to 12. Build a virtual LED blink circuit, explore the parts of an Arduino Uno, and take a short quiz.">
+<meta name="claude:search" content="An interactive Arduino lesson for ages 12 to 15. Build a virtual LED blink circuit, explore the parts of an Arduino Uno, and take a short quiz.">
 <style>
 :root{--bg:#eef6f7;--card:#fff;--ink:#10313a;--board:#00777f;--led:#e0262f;--line:#b9d5d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2228;--card:#15333b;--ink:#e6f4f5;--line:#32606a;color-scheme:dark}}
@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-6.html">Previous: Chapter 6</a></p>
 <header><h1>Light it up!</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 7: make your first LED (a small electric light) blink with an Arduino (a small programmable board). For ages 11 to 12, with links to Cambridge Lower Secondary Computing (0860), Stage 7.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 7: make your first LED (a small electric light) blink with an Arduino (a small programmable board). For ages 12 to 15, with links to Cambridge Lower Secondary Computing (0860).</p>
 
 <h2>Python objectives</h2>
 <p>Main practical: <b>Python: blink your LED</b>. Tick each one when you can do it.</p>
@@ -170,6 +171,21 @@ void loop() {
   digitalWrite(12, digitalRead(3) == LOW);
 }</pre>
 
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=FKekzzj5844" target="_blank" rel="noopener">Blink an external LED (Science Buddies)</a></li><li><a href="https://www.youtube.com/watch?v=9RF_BZ1Cg4k" target="_blank" rel="noopener">Using Tinkercad Circuits (Science Buddies)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Build the LED and resistor circuit and start the simulation.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>A for loop can control hardware: <code>for number in range(times):</code></li><li>float() accepts decimal times: <code>float(&quot;0.5&quot;)</code></li><li>sleep() pauses a program: <code>time.sleep(0.5)</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Store blink times in a list and play them as a pattern.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <p id="score" aria-live="polite"></p>
@@ -229,5 +245,6 @@ document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const a=docum
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
 <script>if(window.mermaid)mermaid.initialize({startOnLoad:true});</script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

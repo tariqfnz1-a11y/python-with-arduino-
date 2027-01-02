@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-1.html">Previous: Chapter 1</a></p>
 <header><h1>Variables</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 2: the memory boxes of code. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 2: the memory boxes of code. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can create and name a variable.</label></li>
@@ -91,29 +92,44 @@ void loop() {
     }
   }
 }</pre></details>
-<p>Replace COM3 with your board's port.</p>
-<pre>import serial, time
+<p>Download <a href="myboard.py" download>myboard.py</a>, change COM3 inside it to your port, and save it beside your program. It handles the connection, so you can write <code>led_on()</code> and <code>led_off()</code>.</p>
 
-arduino = serial.Serial("COM3", 9600, timeout=1)
-time.sleep(2)
+<pre>import time
+import myboard
+
 
 on_time = float(input("Seconds on: "))
 off_time = float(input("Seconds off: "))
 
-arduino.write(b"1")
+myboard.led_on()
 time.sleep(on_time)
-arduino.write(b"0")
+myboard.led_off()
 time.sleep(off_time)
-arduino.write(b"1")
+myboard.led_on()
 time.sleep(on_time)
-arduino.write(b"0")
+myboard.led_off()
 
-arduino.close()</pre>
+myboard.close()</pre>
 <p><b>Predict, then test:</b> enter 2 for on and 0.5 for off. What changes? Which lines repeat? Chapter 3 shows a shorter way.</p>
 <h2>Find the two bugs</h2>
 <pre>my school = "Global Elementary"
 print("I study at " + my_school)</pre>
 <details class="box"><summary>Show the answer</summary><p>The name has a space, and the two names do not match. Use my_school in both places.</p></details>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=7IoQ5BGkTJo" target="_blank" rel="noopener">Python variables (Bro Code)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Put the LED on and off times in two variables, then change them.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book.</p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>A variable is a name for a value: <code>age = 11</code></li><li>Data types: int, float, str, bool: <code>price = 2.5</code></li><li>int() and float() turn text into numbers: <code>int(&quot;11&quot;)</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Calculate and print the total blinking time.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Wrap-up</h2>
@@ -125,5 +141,6 @@ print("I study at " + my_school)</pre>
 [["What type is 28.5?",["int","float","str"],1],["Which is a good variable name?",["2nd_score","my score","high_score"],2],["What type is False?",["bool","str","int"],0],["What does int(\"11\") give?",["The text 11","The number 11","An error"],1]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

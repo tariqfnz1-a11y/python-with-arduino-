@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-9.html">Previous: Chapter 9</a> | <a href="chapter-11.html">Next: Chapter 11</a></p>
 <header><h1>Light monitor</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 10: reading sensors with Python. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 10: reading sensors with Python. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can read a sensor value in Python.</label></li>
@@ -116,6 +117,21 @@ arduino.close()</pre>
 <p><b>Your turn:</b> take five readings, add them and divide by 5 to find the average. Does it give a steadier result?</p>
 <h2>Fix it</h2>
 <table><tr><td>Numbers jump randomly</td><td>Check the A0 wire and resistor.</td></tr><tr><td>Reading barely changes</td><td>Check the LDR wiring. Cover it fully.</td></tr><tr><td>Error at split</td><td>Check the port and helper program.</td></tr></table>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=XwJQJnY6iUs" target="_blank" rel="noopener">Light sensors (Science Buddies)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Build the light sensor circuit and watch the readings change.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>Functions make reading a sensor reusable: <code>def read_light():</code></li><li>An average of two values can set a threshold: <code>(bright + dark) / 2</code></li><li>Comparisons make decisions: <code>light &lt; threshold</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Smooth readings by averaging the last five.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <details class="box"><summary><b>Teacher guide (about 60 minutes)</b></summary><p>10 minutes: predict bright and dark readings. 15 minutes: wiring. 25 minutes: run and improve the program. 10 minutes: quiz. Discuss where automatic lights save energy.</p></details>
@@ -125,5 +141,6 @@ arduino.close()</pre>
 [["What does an LDR detect?",["Distance","Light","Humidity"],1],["What is a threshold?",["A value used to decide","A type of wire","A Python library"],0],["In this circuit, what happens to the reading in the dark?",["It goes up","It goes down","It becomes text"],1],["Why use int() on the reply?",["To turn text into a number","To send data","To repeat code"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

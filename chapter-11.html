@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-10.html">Previous: Chapter 10</a> | <a href="chapter-12.html">Next: Chapter 12</a></p>
 <header><h1>Plant watering</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 11: a smart plant monitor. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 11: a smart plant monitor. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can collect dry and wet readings.</label></li>
@@ -118,6 +119,21 @@ else:
 arduino.write(b"0")
 arduino.close()</pre>
 <p><b>Your turn:</b> count how many readings needed water, and print the total at the end.</p>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=DgCP-3rSHCY" target="_blank" rel="noopener">Soil moisture sensor</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Use the soil moisture sensor, or a potentiometer in its place, and watch A0.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>Booleans hold True or False: <code>needs_water = value &gt; threshold</code></li><li>abs() gives the size of a difference: <code>abs(dry - wet)</code></li><li>if statements can be nested: <code>if dry &gt; wet:</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Use two thresholds so the output does not flicker near the limit.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Think about it</h2>
@@ -129,5 +145,6 @@ arduino.close()</pre>
 [["Why measure both dry and wet soil?",["To set a suitable threshold","To charge the sensor","To name the plant"],0],["What does the LED stand for here?",["The plant","The pump","The soil"],1],["needs_water is True or False. What type is it?",["str","int","bool"],2],["What must stay dry?",["The Arduino and wiring","The soil","The plant roots"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

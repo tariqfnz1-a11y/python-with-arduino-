@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-15.html">Previous: Chapter 15</a> | <a href="chapter-17.html">Next: Chapter 17</a></p>
 <header><h1>Combine and create</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 16: design your own gadget. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 16: design your own gadget. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can plan a program before writing it.</label></li>
@@ -93,6 +94,21 @@ arduino.close()</pre>
 <p>Replace COM3 with your port. Measure your own readings and change 400 to suit your room.</p>
 <h2>Test it</h2>
 <table><tr><th>Test</th><th>I expect</th></tr><tr><td>Bright, button released</td><td>LED off</td></tr><tr><td>Covered, button released</td><td>LED on</td></tr><tr><td>Bright, button pressed</td><td>LED on</td></tr></table>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=daPfGRC3Qkw" target="_blank" rel="noopener">Arduino project ideas (Science Buddies)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Build your gadget's circuit before using real parts.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>Plan input, decision and output: <code>decide(button, sensor)</code></li><li>or needs at least one condition to be true: <code>a or b</code></li><li>Each function does one job: <code>act(alert)</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Write a test plan with normal, boundary and unusual inputs.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <details class="box"><summary><b>Teacher guide (two lessons)</b></summary><p>Lesson 1: plan in pairs and get the plan checked. Lesson 2: build, test and improve. Assess the plan, working program, testing and explanation, not decoration.</p></details>
@@ -102,5 +118,6 @@ arduino.close()</pre>
 [["What should you do first?",["Plan the input, decision and output","Write all the code","Decorate it"],0],["Which is an output?",["Button","LED","Light sensor"],1],["What is the best way to build?",["All at once","One part at a time, testing each","Without testing"],1]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

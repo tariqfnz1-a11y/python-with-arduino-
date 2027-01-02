@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-14.html">Previous: Chapter 14</a> | <a href="chapter-16.html">Next: Chapter 16</a></p>
 <header><h1>Robot explorer</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 15: sense, decide and move. For ages 11 to 12, with an adult.</p>
+<p><b>Level: Stretch project</b></p>
+<p>Chapter 15: sense, decide and move. For ages 12 to 15, with an adult.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can write functions to control a robot.</label></li>
@@ -134,6 +135,21 @@ finally:
     arduino.close()</pre>
 <p>Move a book toward the sensor and watch the wheels. If a wheel turns backwards, disconnect the battery and swap that motor's two wires.</p>
 <p><b>Your turn:</b> count the turns, and change the 20 cm limit.</p>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=n-gJ00GTsNg" target="_blank" rel="noopener">HC-SR04 distance sensor (Science Buddies)</a></li><li><a href="https://www.youtube.com/watch?v=YU17L650k3s" target="_blank" rel="noopener">Controlling two motors; uses a different driver, the L293D (Science Buddies)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Test the distance sensor first, then the motors.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>Functions organise a longer program: <code>def send(command):</code></li><li>if, elif and else handle three cases: <code>elif distance &lt; 20:</code></li><li>finally runs even after an error: <code>finally:</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Require three close readings before turning.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <details class="box"><summary><b>Teacher guide (two lessons)</b></summary><p>Lesson 1: build and check wiring in groups. Lesson 2: test the sensor, then motors, then the whole program. Discuss where self-steering machines are useful.</p></details>
@@ -143,5 +159,6 @@ finally:
 [["What does an ultrasonic sensor measure?",["Light","Distance","Humidity"],1],["What do the motors use for power here?",["A battery pack through the driver","An Arduino signal pin","The distance sensor"],0],["What happens at 15 cm?",["Forward","Turn right","Nothing"],1],["Why use finally?",["To stop the motors even after an error","To go faster","To measure twice"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

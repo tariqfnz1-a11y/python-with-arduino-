@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-8.html">Previous: Chapter 8</a> | <a href="chapter-10.html">Next: Chapter 10</a></p>
 <header><h1>Python meets Arduino</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 9: two-way conversations. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 9: two-way conversations. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can find my board's port.</label></li>
@@ -113,6 +114,21 @@ arduino.close()</pre>
 <p><b>Your turn:</b> add a "blink" command using a function. Then count how many commands the user types.</p>
 <h2>Fix connection problems</h2>
 <table><tr><td>Port busy or access denied</td><td>Close the Serial Monitor and other Python programs. On Linux, ask an adult to check port permissions.</td></tr><tr><td>Nothing happens</td><td>Check the port, helper program and baud rate.</td></tr><tr><td>No module named serial</td><td>Install pyserial for the Python you are using.</td></tr></table>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=j6qkLfTKdpg" target="_blank" rel="noopener">Python and Arduino serial communication</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Use the Serial Monitor to send a character that switches an LED on.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>try and except handle errors: <code>except serial.SerialException:</code></li><li>A while loop can run a menu: <code>while command != &quot;stop&quot;:</code></li><li>A loop can go through found items: <code>for port in list_ports.comports():</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Keep a list of every command and print a summary.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Think about it</h2>
@@ -124,5 +140,6 @@ arduino.close()</pre>
 [["Which library lets Python use a serial port?",["random","pyserial","math"],1],["Both sides must use the same what?",["Baud rate","File name","Colour"],0],["The port is busy. What should you try?",["Close the Serial Monitor","Remove the print lines","Add more LEDs"],0],["What does b\"1\" send?",["The character 1 as a byte","The word blink","Nothing"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

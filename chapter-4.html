@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-3.html">Previous: Chapter 3</a></p>
 <header><h1>If statements</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 4: teaching your program to decide. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 4: teaching your program to decide. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can make a decision with if and else.</label></li>
@@ -120,17 +121,30 @@ if age >= 10:
 print("You are in double digits!")</pre>
 <details class="box"><summary>Show the answer</summary><p>Indent the print line by four spaces.</p></details>
 <h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=FvMPfrgGeKs" target="_blank" rel="noopener">Python if, elif and else (Bro Code)</a></li></ul><p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
 <p><a href="https://youtu.be/Cwy-jOx3aQg" target="_blank" rel="noopener">Smart decisions with Arduino (video from the book)</a>. Ask an adult to check it first.</p>
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Add a button and light the LED only if it is pressed.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book.</p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>if, elif and else choose what to do: <code>if score &gt;= 90:</code></li><li>== compares, = stores: <code>answer == &quot;yes&quot;</code></li><li>strip() and lower() tidy text: <code>text.strip().lower()</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Reject unknown input and count the mistakes.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Wrap-up</h2>
 <p>if, elif and else let your program choose what to do.</p>
 <details class="box"><summary><b>Teacher guide (about 60 minutes)</b></summary><p>10 minutes: act out "if it rains" choices. 20 minutes: quiz game. 20 minutes: LED commands in pairs. 10 minutes: bug and quiz.</p></details>
-<p><a href="index.html">Contents</a> | <a href="chapter-3.html">Previous: Chapter 3</a> | <a href="chapter-5.html">Next: Chapter 5</a></p>
+<p><a href="index.html">Contents</a> | <a href="chapter-3.html">Previous: Chapter 3</a> | <a href="skills-lists-logic.html">Next: lists and logic</a></p>
 </main>
 <script>
 [["Which keyword checks the first condition?",["else","if","elif"],1],["Which keyword checks another condition?",["elif","for","else"],0],["Which symbol compares two values?",["=","==","+"],1],["score is 85. The code checks score >= 90, then score >= 80. Which block runs?",["The first","The second","Both"],1]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

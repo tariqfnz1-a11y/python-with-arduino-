@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-5.html">Previous: Chapter 5</a> | <a href="chapter-7.html">Next: Chapter 7</a></p>
 <header><h1>What is Arduino?</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 6: the bridge between code and the real world. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 6: the bridge between code and the real world. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can name the main parts of an Arduino Uno.</label></li>
@@ -59,6 +60,12 @@ ol li{margin-bottom:.5rem}
 
 <p>Tap a part to see what it does.</p>
 <details class="box"><summary><b>USB port</b></summary><p>Gives power and carries data to and from the computer.</p></details><details class="box"><summary><b>Power jack</b></summary><p>Lets the board use an external supply.</p></details><details class="box"><summary><b>Digital pins 0 to 13</b></summary><p>Send or read HIGH and LOW. Pins 0 and 1 are also used by USB communication.</p></details><details class="box"><summary><b>Analog pins A0 to A5</b></summary><p>Read values from 0 to 1023.</p></details><details class="box"><summary><b>GND</b></summary><p>Ground: the return path for electricity.</p></details><details class="box"><summary><b>Reset button</b></summary><p>Restarts the program.</p></details><details class="box"><summary><b>LED marked L</b></summary><p>A built-in test light on pin 13.</p></details><details class="box"><summary><b>Microcontroller</b></summary><p>The small brain that runs the program.</p></details>
+<h2>Meet the breadboard</h2>
+<p>A breadboard lets you build a circuit without solder. Metal strips under the holes join some of them.</p>
+<svg viewBox="0 0 320 150" role="img" aria-label="In each row, five holes on the left are joined and five holes on the right are joined. A gap separates the two sides. Long power rails run along the board." style="width:100%;max-width:420px;background:#fff;border-radius:8px"><path d="M18 15V135" stroke="#c4161c" stroke-width="7"/><path d="M36 15V135" stroke="#0067b1" stroke-width="7"/><g stroke="#2a9d5c" stroke-width="12" stroke-linecap="round"><path d="M60 30H148M60 60H148M60 90H148M60 120H148M200 30H288M200 60H288M200 90H288M200 120H288"/></g><g stroke="#222" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 22"><path d="M60 30H148M60 60H148M60 90H148M60 120H148M200 30H288M200 60H288M200 90H288M200 120H288"/></g><path d="M174 12V140" stroke="#bbb" stroke-width="14"/></svg>
+<ul><li><b>Rows:</b> the five holes on one side of a numbered row are joined.</li><li><b>Gap:</b> the middle gap separates the two sides.</li><li><b>Power rails:</b> the long lines marked + and − share power and ground. Some boards split them halfway.</li><li><b>Tip:</b> put the two legs of an LED or resistor in different rows.</li></ul>
+<p>Video: <a href="https://www.youtube.com/watch?v=6WReFkfrUIk" target="_blank" rel="noopener">How to use a breadboard (Science Buddies)</a></p>
+
 <h2>How Python talks to it</h2>
 <p>Python runs on your computer. The helper program runs on the Arduino. They send messages along the USB cable, one bit after another. This is called serial communication. Both sides use the same speed, 9600.</p>
 <p><b>You type code</b>, Python sends a character, the Arduino acts or replies.</p>
@@ -103,6 +110,21 @@ else:
 arduino.close()</pre>
 <p>The reply has two numbers: the button pin and pin A0. With nothing connected, they may change randomly.</p>
 <p><b>Your turn:</b> use a loop to ask five times. Do the numbers change?</p>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=cd04o5yqSAU" target="_blank" rel="noopener">Setting up your Arduino (Science Buddies)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Place an Arduino and a breadboard, then find the power and ground pins.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book.</p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>import adds a library: <code>import serial</code></li><li>A function can return a reply: <code>reply = ask_board()</code></li><li>Serial sends and receives messages: <code>arduino.write(b&quot;?&quot;)</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Write a function that returns the button and sensor values as integers.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Wrap-up</h2>
@@ -114,5 +136,6 @@ arduino.close()</pre>
 [["What is the small brain of an Arduino called?",["Microcontroller","Breadboard","Resistor"],0],["Which pins can read many values, such as brightness?",["GND","A0 to A5","USB"],1],["What does the reset button do?",["Deletes Python","Restarts the program","Charges the board"],1],["How does Python talk to the Arduino in this book?",["Serial communication over USB","A loudspeaker","The breadboard"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

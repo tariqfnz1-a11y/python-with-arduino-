@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-2.html">Previous: Chapter 2</a></p>
 <header><h1>Loops</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 3: the power of repetition. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 3: the power of repetition. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can repeat code with a for loop.</label></li>
@@ -84,28 +85,28 @@ void loop() {
     }
   }
 }</pre></details>
-<p>Replace COM3 with your board's port.</p>
-<pre>import serial, time
+<p>Download <a href="myboard.py" download>myboard.py</a>, change COM3 inside it to your port, and save it beside your program. It handles the connection, so you can write <code>led_on()</code> and <code>led_off()</code>.</p>
 
-arduino = serial.Serial("COM3", 9600, timeout=1)
-time.sleep(2)
+<pre>import time
+import myboard
+
 
 for beat in range(4):
     print("Boom!")
-    arduino.write(b"1")
+    myboard.led_on()
     time.sleep(0.6)    # long flash
-    arduino.write(b"0")
+    myboard.led_off()
     time.sleep(0.3)
 
     print("Clap!")
-    arduino.write(b"1")
+    myboard.led_on()
     time.sleep(0.4)    # short flash
-    arduino.write(b"0")
+    myboard.led_off()
     time.sleep(0.4)
 
-arduino.close()</pre>
+myboard.close()</pre>
 <p><b>Your turn:</b> make your own rhythm. Then put your loop inside <code>for bar in range(2):</code> and indent it. Keep flashes slow, no more than two each second.</p>
-<p><b>No board?</b> Remove the serial and arduino lines, keep import time, and watch the words.</p>
+<p><b>No board?</b> Use the practice area below, which has a pretend board.</p>
 <h2>The runaway loop</h2>
 <pre>energy = 5
 while energy > 0:
@@ -114,16 +115,28 @@ while energy > 0:
 <details class="box"><summary>Show the answer</summary><p>energy never changes. Add this indented line inside the loop: energy = energy - 1</p></details>
 <h2>Watch</h2>
 <p><a href="https://www.youtube.com/shorts/e9Ml6kT-PPQ" target="_blank" rel="noopener">Loops in the real world (video from the book)</a>. Ask an adult to check it first.</p>
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Use a loop to flash an LED four times.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book.</p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>for repeats a set number of times: <code>for i in range(3):</code></li><li>while repeats while a condition is true: <code>while count &lt; 3:</code></li><li>Indented lines belong to the loop: <code>    count = count + 1</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Use nested loops to make groups of flashes, with a pause between groups.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <h2>Wrap-up</h2>
 <p>for repeats a set number of times. while repeats as long as its condition is true.</p>
 <details class="box"><summary><b>Teacher guide (about 60 minutes)</b></summary><p>10 minutes: clap repeating patterns. 15 minutes: both loops. 25 minutes: light beat in pairs. 10 minutes: bug and quiz.</p></details>
-<p><a href="index.html">Contents</a> | <a href="chapter-2.html">Previous: Chapter 2</a> | <a href="chapter-4.html">Next: Chapter 4</a></p>
+<p><a href="index.html">Contents</a> | <a href="chapter-2.html">Previous: Chapter 2</a> | <a href="skills-numbers-text.html">Next: numbers and text</a></p>
 </main>
 <script>
 [["How many times does range(3) repeat a loop?",["2","3","4"],1],["Which loop repeats while a condition is true?",["for","while","print"],1],["count starts at 1. The loop runs while count < 4, adding 1 each time. How many runs?",["3","4","5"],0],["What causes an infinite loop?",["A condition that never becomes false","Using print()","Using range()"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>

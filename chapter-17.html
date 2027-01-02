@@ -45,7 +45,8 @@ ol li{margin-bottom:.5rem}
 <body><main>
 <p><a href="index.html">Contents</a> | <a href="chapter-16.html">Previous: Chapter 16</a> | <a href="chapter-18.html">Next: Chapter 18</a></p>
 <header><h1>Debug like a pro</h1><div class="bands" aria-hidden="true"></div><nav aria-label="Lesson sections"></nav></header>
-<p>Chapter 17: mistakes are clues. For ages 11 to 12.</p>
+<p><b>Level: Core</b></p>
+<p>Chapter 17: mistakes are clues. For ages 12 to 15.</p>
 <h2>Python objectives</h2>
 <ul style="list-style:none;padding:0">
 <li><label><input type="checkbox"> I can read an error message.</label></li>
@@ -76,6 +77,21 @@ print("Blinking", times, "times")</pre>
 <p><b>Your turn:</b> accept only numbers from 1 to 10.</p>
 <h2>Check the hardware too</h2>
 <table><tr><td>Power</td><td>Is the board's power light on?</td></tr><tr><td>Port</td><td>Is the port right, with the Serial Monitor closed?</td></tr><tr><td>Helper</td><td>Is this chapter's helper program uploaded?</td></tr><tr><td>Wires</td><td>Unplug USB and any battery, then compare each wire with the steps.</td></tr></table>
+<h2>Watch</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=9GLaU-BCEQM" target="_blank" rel="noopener">Troubleshooting Arduino circuits (Science Buddies)</a></li></ul>
+<p>Ask an adult to check videos first. Their wiring, pins and code may differ, so follow the steps in this book.</p>
+
+<h2>Virtual experiment</h2>
+<p><a href="https://www.tinkercad.com" target="_blank" rel="noopener"><b>Open Tinkercad</b></a>, sign in, then choose Create and Circuit.</p>
+<p><b>Task:</b> Make a wiring mistake on purpose and ask a partner to find it.</p>
+<p>Tinkercad runs Arduino code, not the Python in this book. <a href="chapter-6.html">New to breadboards?</a></p>
+
+<h2>Python you learned</h2>
+<div class="box"><ul><li>Read the last line of an error message: <code>NameError</code></li><li>A logic error gives no message but a wrong result: <code>light &gt; 400</code></li><li>break leaves a loop: <code>break</code></li></ul><p><a href="python-summary.html">See all Python concepts</a></p></div>
+
+<h2>Level up (ages 13 to 15)</h2>
+<p>Find and explain a bug that only appears with unusual input.</p>
+
 <h2>Check yourself</h2>
 <div id="quiz"></div>
 <details class="box"><summary><b>Teacher guide (about 60 minutes)</b></summary><p>10 minutes: model the five steps. 25 minutes: bug hunt in pairs. 15 minutes: bad input. 10 minutes: quiz. Praise clear explanations, not speed.</p></details>
@@ -85,5 +101,6 @@ print("Blinking", times, "times")</pre>
 [["Which part of an error message names the problem?",["The last line","The window title","The file size"],0],["What is a logic error?",["Code runs but does the wrong thing","A missing cable","A file name"],0],["int(\"three\") causes which error?",["NameError","ValueError","IndentationError"],1],["After a change, what should you do?",["Test again","Change five more things","Delete the program"],0]].forEach(([q,o,c])=>{const d=document.createElement("div");d.className="box";const h=document.createElement("p");h.textContent=q;d.append(h);const r=document.createElement("p");r.setAttribute("aria-live","polite");o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>r.textContent=i===c?"Correct!":"Not yet. Try again.";d.append(b)});d.append(r);document.getElementById("quiz").append(d)});
 document.querySelectorAll("h2").forEach((h,i)=>{h.id="part-"+(i+1);const l=document.createElement("a");l.href="#"+h.id;l.textContent=h.textContent;document.querySelector("nav").append(l)});
 </script>
+<script src="practice.js"></script>
 <script src="book.js"></script>
 </body></html>
